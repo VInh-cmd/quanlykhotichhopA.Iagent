@@ -27,6 +27,8 @@
             </dl>
         </section>
 
+        @includeIf('core.partials.dashboard-stats')
+
         @if ($user->hasRole('warehouse', 'procurement', 'approver', 'admin'))
             @php
                 $shortcuts = [

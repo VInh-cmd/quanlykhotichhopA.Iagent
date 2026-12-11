@@ -29,7 +29,10 @@ class ApprovalService
 {
     public function submit(string $type, int $referenceId, int $requesterId): ApprovalRequest
     {
-        $workflow = Workflow::with('steps')->where('type', $type)->where('is_active', true)->firstOrFail();
+        $workflow = Workflow::with('steps')->where('type', $type)->first();
+        if (! $workflow || ! $workflow->is_active) {
+            throw new InvalidArgumentException('Luồng duyệt "'.$type.'" đang tắt hoặc chưa được cấu hình. Liên hệ quản trị viên.');
+        }
 
         return DB::transaction(function () use ($workflow, $type, $referenceId, $requesterId) {
             $request = ApprovalRequest::create([
