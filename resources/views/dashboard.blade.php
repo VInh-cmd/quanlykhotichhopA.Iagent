@@ -58,10 +58,8 @@
                     @endforeach
                 </ul>
             </section>
-        @else
-            <p class="rounded-xl border border-slate-200 bg-white p-5 text-sm text-slate-600">
-                Tài khoản này chưa có quyền truy cập Kho & mua hàng.
-            </p>
         @endif
+
+        @includeIf('hr.partials.dashboard-shortcuts')
     </div>
 </x-app-layout>
