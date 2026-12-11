@@ -37,27 +37,29 @@
 
         {{-- Danh sách vật tư --}}
         <div class="bg-white p-6 rounded-lg border border-gray-200 shadow-sm">
-            <h2 class="font-semibold text-gray-900 mb-3">Danh sách vật tư đề xuất</h2>
-            <table class="min-w-full divide-y divide-gray-200 text-sm">
-                <thead class="bg-gray-50">
-                    <tr>
-                        <th class="px-4 py-2 text-left">Vật tư</th>
-                        <th class="px-4 py-2 text-right">Số lượng</th>
-                        <th class="px-4 py-2 text-right">Đơn giá</th>
-                        <th class="px-4 py-2 text-right">Thành tiền</th>
-                    </tr>
-                </thead>
-                <tbody class="divide-y divide-gray-200">
-                    @foreach($purchase->items as $item)
+            <h2 id="purchase-items-heading" class="font-semibold text-gray-900 mb-3">Danh sách vật tư đề xuất</h2>
+            <div role="region" aria-labelledby="purchase-items-heading" tabindex="0" class="overflow-x-auto rounded-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-indigo-600">
+                <table class="min-w-full divide-y divide-gray-200 text-sm">
+                    <thead class="bg-gray-50">
                         <tr>
-                            <td class="px-4 py-2">{{ $item->product?->name }}</td>
-                            <td class="px-4 py-2 text-right">{{ $item->quantity }} {{ $item->product?->unit?->symbol }}</td>
-                            <td class="px-4 py-2 text-right">{{ number_format($item->unit_price) }} đ</td>
-                            <td class="px-4 py-2 text-right font-medium">{{ number_format($item->subtotal) }} đ</td>
+                            <th class="px-4 py-2 text-left">Vật tư</th>
+                            <th class="px-4 py-2 text-right">Số lượng</th>
+                            <th class="px-4 py-2 text-right">Đơn giá</th>
+                            <th class="px-4 py-2 text-right">Thành tiền</th>
                         </tr>
-                    @endforeach
-                </tbody>
-            </table>
+                    </thead>
+                    <tbody class="divide-y divide-gray-200">
+                        @foreach($purchase->items as $item)
+                            <tr>
+                                <td class="px-4 py-2">{{ $item->product?->name }}</td>
+                                <td class="px-4 py-2 text-right">{{ $item->quantity }} {{ $item->product?->unit?->symbol }}</td>
+                                <td class="px-4 py-2 text-right">{{ number_format($item->unit_price) }} đ</td>
+                                <td class="px-4 py-2 text-right font-medium">{{ number_format($item->subtotal) }} đ</td>
+                            </tr>
+                        @endforeach
+                    </tbody>
+                </table>
+            </div>
         </div>
 
         {{-- Báo giá & AI Agent --}}

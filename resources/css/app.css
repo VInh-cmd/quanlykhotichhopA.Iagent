@@ -6,6 +6,21 @@
 @tailwind components;
 @tailwind utilities;
 
+@layer components {
+    .app-navigation-dialog {
+        @apply fixed inset-y-0 left-0 right-auto m-0 h-full max-h-none w-72 overflow-y-auto bg-slate-900 p-0 text-white;
+        max-width: calc(100% - 3rem);
+    }
+
+    .app-navigation-dialog::backdrop {
+        background-color: rgb(15 23 42 / 65%);
+    }
+
+    body:has(.app-navigation-dialog[open]) {
+        overflow: hidden;
+    }
+}
+
 @layer base {
     :root {
         --background: 0 0% 100%;
