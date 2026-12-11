@@ -1,0 +1,56 @@
+﻿Mã,Chức năng,Tài khoản,Các bước thực hiện,Kết quả mong đợi,Trạng thái,Kết quả thực tế,Ghi chú
+TC44,"Bảo mật – IDOR: xem đơn nghỉ, onboarding, đơn mua, phiếu kiểm kê của người khác","staff, it","Đăng nhập staff/it, đổi ID trên URL: /hr/leaves/{id}, /hr/onboarding/{id}, /warehouse/purchases/{id}, /warehouse/checks/{id}","Trả 403, không xem được dữ liệu",Đạt,"Tất cả trả 403 (đơn nghỉ của người khác, onboarding nhân viên khác, đơn mua, phiếu kiểm kê)",
+TC45,Bảo mật – API số liệu /core/api/stats,staff,"Đăng nhập staff, mở /core/api/stats",Không trả số liệu quản lý cho nhân viên,Lỗi,"Trả 200 với số liệu quản lý: số yêu cầu chờ toàn hệ thống, tổng vật tư, vật tư tồn thấp, chi mua hàng trong tháng",Route nằm trong nhóm auth nhưng không có kiểm tra vai trò. Cần thêm middleware role.
+TC46,Bảo mật – XSS ở lý do nghỉ phép,staff,"Tạo đơn nghỉ, lý do: <script>alert(1)</script>XSS; mở chi tiết đơn","Hiển thị dạng chữ, không chạy script",Đạt,Hiển thị &lt;script&gt;alert(1)&lt;/script&gt;XSS dạng text,
+TC47,Bảo mật – XSS ở tên vật tư,warehouse,Tạo vật tư tên <img src=x onerror=alert(1)>VP (có SKU); mở danh sách vật tư,"Hiển thị dạng chữ, không chạy script",Đạt,"Hiển thị dạng text, không thực thi","Phải gửi kèm SKU, xem lỗi thiếu SKU ở mục sau."
+TC48,Bảo mật – CSRF: gửi form không có token,staff,Gửi POST tạo đơn nghỉ không có _token,Bị từ chối (419),Đạt,"Trả 419, không tạo đơn",
+TC49,Upload – file .exe đổi đuôi thành .pdf,staff,Đính kèm file .exe khi tạo đơn nghỉ,Bị từ chối,Đạt,"Bị từ chối, không tạo đơn",Test với file .exe
+TC50,Upload – file PDF lớn hơn 5MB,staff,Đính kèm PDF 6MB khi tạo đơn nghỉ,Bị từ chối,Đạt,"Bị từ chối, không tạo đơn",
+TC51,Upload – PDF hợp lệ,staff,Đính kèm PDF nhỏ khi tạo đơn nghỉ,Được nhận và lưu file,Đạt,"Đơn được tạo, file lưu trong leave-attachments/",
+TC52,Đăng nhập – khoá tạm sau nhiều lần sai,(tài khoản không tồn tại),Đăng nhập sai mật khẩu 6 lần liên tiếp,"Tạm khoá, báo thời gian chờ",Đạt,Báo 'Too many login attempts. Please try again in 45 seconds.',Thông báo đang là tiếng Anh.
+TC53,Tài khoản bị khoá khi đang đăng nhập,"staff, admin",Staff đăng nhập; admin khoá tài khoản staff; staff tải lại trang,Bị đăng xuất hoặc chặn truy cập,Lỗi,Phiên cũ vẫn truy cập được (trang dashboard trả 200). Chỉ bị chặn khi đăng nhập lại.,Cần kiểm tra trạng thái tài khoản ở mỗi request hoặc huỷ phiên khi khoá.
+TC54,Đổi vai trò có hiệu lực ngay,"staff, admin",Staff đăng nhập; admin đổi staff sang Quản lý trực tiếp; staff tải lại dashboard,Menu đổi theo vai trò mới ngay,Đạt,"Hiện 'Quản lý trực tiếp' và mục Chờ tôi duyệt ngay, không cần đăng nhập lại",
+TC55,Đăng ký công khai,khách,"Mở /register, điền form, đăng ký",Không tự tạo tài khoản có quyền; có bước duyệt hoặc xác minh,Lỗi,"Tạo tài khoản active, chưa có vai trò, tự đăng nhập, chưa xác minh email",Cần quyết định nghiệp vụ: đóng đăng ký hoặc gán vai trò mặc định và yêu cầu duyệt.
+TC56,Xác minh email,tài khoản mới đăng ký,Đăng nhập tài khoản chưa xác minh email,Yêu cầu xác minh email trước khi dùng,Lỗi,"Vào được dashboard (200), không yêu cầu xác minh",
+TC57,Quên mật khẩu – gửi yêu cầu và đặt lại,hr,Gửi yêu cầu quên mật khẩu; lấy link từ log (MAIL_MAILER=log); đặt mật khẩu mới; đăng nhập,Đặt được mật khẩu mới; mật khẩu cũ không dùng được,Đạt,"Đặt được mật khẩu mới, đăng nhập mật khẩu mới OK, mật khẩu cũ bị từ chối",Đã khôi phục mật khẩu về 'password' sau test.
+TC58,"Quên mật khẩu – dùng lại link, token sai",hr,Dùng lại link đã đặt lại; dùng token sai,Bị từ chối,Đạt,Cả hai đều bị từ chối,
+TC59,Đổi mật khẩu trong hồ sơ,"staff, hr",Mở trang hồ sơ cá nhân và đổi mật khẩu,Có trang hồ sơ và đổi được mật khẩu,Lỗi,/profile trả 404 (không có route). Route PUT /password tồn tại nhưng không có giao diện; gọi trực tiếp thì đổi được.,Thiếu giao diện và route hồ sơ.
+TC60,Mật khẩu yếu khi tạo nhân viên,admin,Tạo nhân viên với mật khẩu 'abc',Bị từ chối,Đạt,"Bị từ chối, không tạo tài khoản",
+TC61,Truy cập trang nội bộ khi chưa đăng nhập,khách,Mở /hr/leaves và /core/users khi chưa đăng nhập,Chuyển về trang đăng nhập,Đạt,Cả hai chuyển về /login,
+TC62,Từ chối dữ liệu không hợp lệ: SKU trùng và tồn âm,warehouse,Tạo vật tư với SKU LAP-001 đã có; tạo vật tư tồn -5,Bị từ chối,Đạt,"Cả hai bị từ chối, không tạo bản ghi",
+TC63,Xoá vật tư đã có giao dịch,warehouse,Xoá vật tư đã có phiếu nhập,Không xoá; báo lỗi dễ hiểu,Lỗi,"Trả 500 (lỗi khoá ngoại). Vật tư và lịch sử được giữ nguyên, nhưng thông báo không thân thiện.",Nên kiểm tra trước và hiển thị thông báo 'Vật tư đã có giao dịch'.
+TC64,Tạo vật tư thiếu trường SKU,warehouse,Gửi form tạo vật tư không có trường sku,Tạo được (SKU tự sinh) hoặc báo lỗi rõ ràng,Lỗi,Trả 500: Undefined array key 'sku' (ProductController.php:57),Giao diện luôn gửi trường này nên ít gặp. Cần sửa cho các yêu cầu khác.
+TC65,Xuất kho vượt tồn,warehouse,Xuất 999 khi tồn còn 17,"Báo lỗi, tồn không đổi",Đạt,"Báo lỗi, tồn vẫn 17",
+TC66,Xuất kho đồng thời,warehouse,Gửi 4 yêu cầu xuất 5 cùng lúc khi tồn 12,"Chỉ 2 yêu cầu thành công, tồn cuối 2, không âm",Đạt,"Tồn cuối = 2, không âm","Server dev (artisan serve) đôi khi trả lỗi kết nối khi gửi liên tiếp, nên kết quả chỉ mang tính tham khảo."
+TC67,Nhận hàng 2 lần,warehouse,Nhận lại đơn đã nhận,"Báo lỗi, tồn không tăng thêm",Đạt,Tồn không đổi,
+TC68,Nhận hàng khi đơn chưa được duyệt,warehouse,"Gửi duyệt đơn mua, chưa ai duyệt, bấm nhận hàng",Không cho nhận hàng,Lỗi,"Nhận được: tồn 17 → 19, đơn chuyển 'received' trong khi yêu cầu duyệt vẫn pending",Lỗi R1: đơn đặt trạng thái Ordered ngay khi gửi duyệt.
+TC69,Nhận hàng đơn nháp,warehouse,Nhận hàng với đơn chưa gửi duyệt (draft),Không cho nhận hàng,Đạt,"Tồn không đổi, đơn vẫn draft",
+TC70,Báo giá trống và chọn báo giá,warehouse,"Tạo đơn có báo giá đầu để trống, báo giá thứ hai hợp lệ",Báo giá hợp lệ được lưu và chọn,Lỗi,"Báo giá hợp lệ được lưu nhưng is_selected = 0, không báo giá nào được chọn",Điều kiện chọn đang dựa trên chỉ số gốc của danh sách.
+TC71,Tính tổng đơn mua,warehouse,Đơn có 2 × 100 và 3 × 50,Tổng = 350,Đạt,Tổng = 350,
+TC72,Gửi duyệt hai lần song song,warehouse,Bấm gửi duyệt cùng một đơn nháp 2 lần song song,Chỉ tạo 1 yêu cầu duyệt,Đạt,Chỉ có 1 yêu cầu duyệt,
+TC73,Điều kiện workflow mua hàng theo tổng tiền,"admin, procurement, approver",Đặt bước approver chỉ khi tổng > 1.000.000. Đơn 500k: procurement duyệt. Đơn 1.5M: procurement rồi approver duyệt,500k được duyệt sau procurement; 1.5M cần approver,Đạt,"500k: approved sau bước 1. 1.5M: sau bước 1 còn pending, approver duyệt mới approved",Đã khôi phục workflow sau test.
+TC74,Khoá sửa bước duyệt mua hàng khi còn đơn chờ,admin,"Có đơn đang chờ, sửa bước của workflow mua hàng","Bị chặn, bước không đổi",Đạt,Bước không đổi,
+TC75,Nghỉ nửa ngày,staff,"Nghỉ 1 ngày, tích nửa ngày",Số ngày = 0.5,Đạt,days = 0.5,
+TC76,Đơn nghỉ qua năm,staff,Nghỉ từ 30/12/2026 đến 02/01/2027,"Bị từ chối, yêu cầu tách đơn",Đạt,Không tạo đơn,
+TC77,Huỷ đơn nghỉ đã duyệt,staff,Huỷ đơn đã được duyệt,Không cho huỷ,Đạt,Đơn vẫn approved,
+TC78,Duyệt đơn đã từ chối,hr,Duyệt yêu cầu đã bị từ chối,Không cho duyệt,Đạt,Yêu cầu vẫn rejected,
+TC79,Người gửi tự duyệt đơn của mình,manager,Manager gửi đơn nghỉ rồi tự duyệt bước 1,Không cho duyệt,Đạt,Vẫn pending ở bước 1,
+TC80,Admin duyệt thay,admin,Admin duyệt bước manager của đơn 1 ngày,Được duyệt; hoàn tất luồng,Đạt,Hoàn tất (bước HR bị bỏ qua theo điều kiện),
+TC81,Manager khác phòng duyệt đơn,manager (phòng IT),"Đơn của nhân viên phòng HR, manager phòng IT thử duyệt",Không cho duyệt,Đạt,Vẫn pending,
+TC82,Manager phòng HR chỉ duyệt đơn phòng mình,manager phòng HR,"Đơn của nhân viên phòng IT, manager phòng HR thử duyệt",Không cho duyệt,Đạt,Vẫn pending,
+TC83,Manager khác phòng cập nhật việc onboarding,manager (phòng IT),Cập nhật việc quản lý trực tiếp của nhân viên phòng Kho,Không cho cập nhật,Đạt,Việc vẫn pending,
+TC84,HR thêm việc vào checklist,hr,Thêm việc 'Cấp thẻ ra vào' vào checklist,Thêm được,Đạt,"Thêm được, hiện trong checklist",
+TC85,Nhân viên thêm việc vào checklist,staff,Gửi yêu cầu thêm việc vào checklist,Bị từ chối (403),Đạt,"403, không tạo việc",
+TC86,Phòng ban có trưởng phòng,hr,Tạo phòng ban với manager_id,Lưu được trưởng phòng,Đạt,Lưu manager_id đúng (phòng test đã xoá sau đó),
+TC87,Báo cáo: từ ngày lớn hơn đến ngày,admin,Chọn từ 31/12/2026 đến 01/12/2026,Báo lỗi khoảng ngày không hợp lệ,Lỗi,"Không báo lỗi, vẫn hiển thị trang báo cáo",Chưa có kiểm tra khoảng ngày ở controller.
+TC88,Báo cáo: xuất khi không có dữ liệu,hr,Xuất lịch sử duyệt khoảng 2020-01-01 đến 2020-01-02,File chỉ có dòng tiêu đề,Đạt,Chỉ có dòng tiêu đề,
+TC89,Báo cáo: nhân viên truy cập,staff,Mở /core/reports,403,Đạt,403,
+TC90,Chạy lại AI,admin,Gọi chạy lại AI cho một đơn nghỉ,Có thêm bản ghi AI mới,Đạt,Có bản ghi AI,
+TC91,AI khi Gemini lỗi: dùng luật kiểm tra,staff,"Đặt GEMINI_API_KEY không hợp lệ, khởi động lại queue:work, tạo đơn nghỉ",Vẫn tạo đơn; tóm tắt có ghi chú AI tạm thời không phản hồi,Đạt,"Tóm tắt có '(AI tạm thời không phản hồi, kết quả từ luật kiểm tra.)'",Đã khôi phục key sau test.
+TC92,AI khi có GEMINI_API_KEY hợp lệ,staff,"Cấu hình key thật, tạo đơn nghỉ, xem tóm tắt",Tóm tắt do Gemini viết,Bỏ qua,Chưa kiểm tra: không có key thật,Cần key để kiểm tra.
+TC93,Seeder chạy lại không nhân đôi dữ liệu,—,Chạy php artisan db:seed lần nữa,Số bản ghi không đổi,Đạt,Users 12 → 12; vật tư mẫu vẫn 2,
+TC94,Phân trang với hơn 300 bản ghi,warehouse,"Thêm 300 vật tư test, mở trang 1 và 2 danh sách vật tư","15 dòng mỗi trang, có liên kết trang",Đạt,"15 dòng/trang, có liên kết trang, tải khoảng 0.4 giây. Đã xoá dữ liệu test.",
+TC95,Bộ test tự động (php artisan test),—,Chạy php artisan test,Tất cả test pass,Lỗi,"27 pass, 8 fail: ProfileTest (5), AuthenticationTest, RegistrationTest, ExampleTest",Phần lớn do thiếu route hồ sơ và test cũ chưa cập nhật.
+TC96,Docker + PostgreSQL,—,Chạy docker compose up và kiểm tra app,App chạy trên PostgreSQL,Bỏ qua,"Docker Desktop đang tắt, chưa kiểm tra",Cần bật Docker Desktop để test.
+TC97,Trình duyệt Edge và Firefox,—,Mở các chức năng chính trên Edge và Firefox,Hiển thị và thao tác bình thường,Bỏ qua,Chỉ kiểm tra được Chromium (Playwright),Cần kiểm tra thủ công trên Edge và Firefox.
+TC98,Màn hình 1366px và 1920px,"staff, warehouse",Mở trang đơn nghỉ ở 1366px và 1920px; kiểm tra có cuộn ngang không,Không cuộn ngang,Đạt,Không cuộn ngang ở cả hai kích thước,
