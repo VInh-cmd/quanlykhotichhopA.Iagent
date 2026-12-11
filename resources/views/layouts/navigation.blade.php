@@ -1,33 +1,27 @@
-<section class="py-4 bg-white border-b border-gray-200">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <nav class="flex items-center justify-between">
-            <div class="flex items-center gap-6">
-                <a href="{{ route('dashboard') }}" class="flex items-center gap-2 font-semibold text-gray-900">
-                    <x-application-logo class="w-8 h-8 fill-current text-indigo-600" />
-                    <span>Dynamic Approval</span>
-                </a>
-
-                <div class="hidden md:flex items-center gap-2">
-                    <a href="{{ route('dashboard') }}" class="px-3 py-2 rounded-md text-sm font-medium {{ request()->routeIs('dashboard') ? 'bg-indigo-50 text-indigo-700' : 'text-gray-700 hover:bg-gray-100' }}">
-                        Dashboard
-                    </a>
-                    @includeIf('warehouse.partials.menu')
-                    @includeIf('core.partials.menu')
-                    @includeIf('hr.partials.menu')
-                </div>
-            </div>
-
-            <div class="flex items-center gap-4">
-                <span class="text-sm text-gray-600">
-                    {{ auth()->user()->name }} ({{ auth()->user()->role?->slug ?? 'user' }})
-                </span>
-                <form method="POST" action="{{ route('logout') }}">
-                    @csrf
-                    <button type="submit" class="px-3 py-1.5 text-sm font-medium text-red-600 hover:bg-red-50 rounded-md">
-                        Đăng xuất
-                    </button>
-                </form>
-            </div>
-        </nav>
+<div class="flex min-h-full flex-col bg-slate-900 text-white">
+    <div class="flex min-h-20 items-center justify-between gap-2 border-b border-white/10 px-4">
+        <a href="{{ route('dashboard') }}" class="flex min-w-0 items-center gap-3 rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-indigo-300">
+            <span class="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-indigo-500">
+                <x-application-logo class="h-7 w-7" aria-hidden="true" />
+            </span>
+            <span class="text-sm font-semibold">Dynamic Approval</span>
+        </a>
+        @if ($mobile ?? false)
+            <form method="dialog">
+                <button type="submit" autofocus aria-label="Đóng menu" class="grid h-11 w-11 place-items-center rounded-lg text-slate-300 hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-indigo-300">
+                    <x-heroicon-o-x-mark class="h-5 w-5" aria-hidden="true" />
+                </button>
+            </form>
+        @endif
     </div>
-</section>
+
+    <nav aria-label="Điều hướng chính" class="space-y-1 px-3 py-5">
+        <x-sidebar-link :href="route('dashboard')" :active="request()->routeIs('dashboard')" icon="heroicon-o-squares-2x2">
+            Tổng quan
+        </x-sidebar-link>
+
+        @includeIf('warehouse.partials.menu')
+        @includeIf('core.partials.menu')
+        @includeIf('hr.partials.menu')
+    </nav>
+</div>

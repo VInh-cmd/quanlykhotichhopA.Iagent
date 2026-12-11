@@ -1,6 +1,6 @@
 @props(['title' => ''])
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
+<html lang="vi">
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -15,26 +15,30 @@
         <!-- Scripts -->
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
-    <body class="font-sans antialiased bg-background text-foreground">
-        <div class="min-h-screen bg-background flex flex-col">
-            <div class="flex-1">
+    <body class="bg-slate-50 font-sans text-slate-900 antialiased">
+        <div class="flex min-h-screen">
+            <aside id="desktop-navigation" class="sticky top-0 hidden h-screen w-64 shrink-0 overflow-y-auto bg-slate-900 lg:block">
                 @include('layouts.navigation')
+            </aside>
 
-                <!-- Page Heading -->
-                @isset($header)
-                    <div class="max-w-7xl mx-auto py-6 px-4 sm:px-6 lg:px-8">
-                        {{ $header }}
-                    </div>
-                @endisset
+            <dialog id="mobile-navigation" aria-label="Menu chính" class="app-navigation-dialog lg:hidden">
+                @include('layouts.navigation', ['mobile' => true])
+            </dialog>
 
-                <!-- Page Content -->
-                <main>
+            <div class="flex min-w-0 flex-1 flex-col">
+                @include('layouts.header')
+
+                <main class="min-w-0 flex-1">
+                    @isset($header)
+                        <div class="mx-auto max-w-7xl px-4 pt-6 sm:px-6 lg:px-8">
+                            {{ $header }}
+                        </div>
+                    @endisset
                     {{ $slot }}
                 </main>
-            </div>
 
-            <!-- Footer -->
-            @include('layouts.footer')
+                @include('layouts.footer')
+            </div>
         </div>
         <x-toaster />
         @stack('scripts')

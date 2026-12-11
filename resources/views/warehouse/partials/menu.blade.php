@@ -1,17 +1,18 @@
-@if(auth()->user()->hasRole('warehouse', 'procurement', 'approver', 'admin'))
-    <a href="{{ route('warehouse.products.index') }}" class="px-3 py-2 rounded-md text-sm font-medium {{ request()->routeIs('warehouse.products.*') ? 'bg-indigo-50 text-indigo-700' : 'text-gray-700 hover:bg-gray-100' }}">
+@if (auth()->user()->hasRole('warehouse', 'procurement', 'approver', 'admin'))
+    <p class="px-3 pb-1 pt-5 text-xs font-semibold uppercase tracking-wide text-slate-400">Kho & mua hàng</p>
+    <x-sidebar-link :href="route('warehouse.products.index')" :active="request()->routeIs('warehouse.products.*')" icon="heroicon-o-cube">
         Kho vật tư
-    </a>
-    <a href="{{ route('warehouse.transactions.index') }}" class="px-3 py-2 rounded-md text-sm font-medium {{ request()->routeIs('warehouse.transactions.*') ? 'bg-indigo-50 text-indigo-700' : 'text-gray-700 hover:bg-gray-100' }}">
-        Nhập / Xuất kho
-    </a>
-    <a href="{{ route('warehouse.checks.index') }}" class="px-3 py-2 rounded-md text-sm font-medium {{ request()->routeIs('warehouse.checks.*') ? 'bg-indigo-50 text-indigo-700' : 'text-gray-700 hover:bg-gray-100' }}">
+    </x-sidebar-link>
+    <x-sidebar-link :href="route('warehouse.transactions.index')" :active="request()->routeIs('warehouse.transactions.*')" icon="heroicon-o-arrows-right-left">
+        Nhập / xuất kho
+    </x-sidebar-link>
+    <x-sidebar-link :href="route('warehouse.checks.index')" :active="request()->routeIs('warehouse.checks.*')" icon="heroicon-o-clipboard-document-check">
         Kiểm kê kho
-    </a>
-    <a href="{{ route('warehouse.purchases.index') }}" class="px-3 py-2 rounded-md text-sm font-medium {{ request()->routeIs('warehouse.purchases.*') ? 'bg-indigo-50 text-indigo-700' : 'text-gray-700 hover:bg-gray-100' }}">
+    </x-sidebar-link>
+    <x-sidebar-link :href="route('warehouse.purchases.index')" :active="request()->routeIs('warehouse.purchases.*')" icon="heroicon-o-shopping-cart">
         Đề xuất mua hàng
-    </a>
-    <a href="{{ route('warehouse.master.index') }}" class="px-3 py-2 rounded-md text-sm font-medium {{ request()->routeIs('warehouse.master.*') ? 'bg-indigo-50 text-indigo-700' : 'text-gray-700 hover:bg-gray-100' }}">
-        Danh mục & NCC
-    </a>
+    </x-sidebar-link>
+    <x-sidebar-link :href="route('warehouse.master.index')" :active="request()->routeIs('warehouse.master.*')" icon="heroicon-o-building-office-2">
+        Danh mục & nhà cung cấp
+    </x-sidebar-link>
 @endif
