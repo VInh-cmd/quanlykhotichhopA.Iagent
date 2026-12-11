@@ -2,10 +2,13 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\Auditable;
 use Illuminate\Database\Eloquent\Model;
 
 class Workflow extends Model
 {
+    use Auditable;
+
     protected $fillable = ['name', 'type', 'is_active', 'config_json'];
 
     protected function casts(): array
