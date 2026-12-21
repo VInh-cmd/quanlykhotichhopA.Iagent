@@ -72,6 +72,22 @@ class DatabaseSeeder extends Seeder
             );
         }
 
+        // Quản lý trực tiếp (line manager): mỗi nhân viên đều có 1 người quản lý.
+        // Chuỗi: staff -> manager -> approver (Ban Giám đốc, cấp cao nhất trong dữ liệu demo).
+        $lineManagers = [
+            'staff' => 'manager',
+            'manager' => 'approver',
+            'hr' => 'approver',
+            'it' => 'approver',
+            'warehouse' => 'approver',
+            'procurement' => 'approver',
+        ];
+        foreach ($lineManagers as $employee => $manager) {
+            User::where('username', $employee)->update([
+                'manager_id' => User::where('username', $manager)->value('id'),
+            ]);
+        }
+
         // 4. Seed 3 Default Workflows
         $wfLeave = Workflow::updateOrCreate(['type' => 'leave'], ['name' => 'Quy trình Xin nghỉ phép', 'is_active' => true]);
         WorkflowStep::updateOrCreate(['workflow_id' => $wfLeave->id, 'step_order' => 1], ['role_id' => $roleMap['manager']->id]);

@@ -47,6 +47,7 @@ class LeaveRequestController extends Controller
         return view('hr.leaves.create', [
             'types' => LeaveService::TYPES,
             'available' => $available,
+            'approverName' => $this->approvalService->resolveLineApprover($request->user())?->name,
         ]);
     }
 

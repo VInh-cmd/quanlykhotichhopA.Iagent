@@ -27,6 +27,7 @@ class User extends Authenticatable
     protected $fillable = [
         'role_id',
         'department_id',
+        'manager_id',
         'name',
         'username',
         'email',
@@ -67,8 +68,26 @@ class User extends Authenticatable
         return $this->belongsTo(Department::class);
     }
 
+    /** Quản lý trực tiếp (line manager). */
+    public function manager()
+    {
+        return $this->belongsTo(User::class, 'manager_id');
+    }
+
     public function hasRole(string ...$slugs): bool
     {
         return $this->role && in_array($this->role->slug, $slugs, true);
+    }
+
+    /** Có đơn nghỉ đã được duyệt bao trùm ngày $date hay không. */
+    public function isOnLeaveOn(\DateTimeInterface $date): bool
+    {
+        $day = \Illuminate\Support\Carbon::instance($date)->toDateString();
+
+        return LeaveRequest::where('user_id', $this->id)
+            ->where('status', 'approved')
+            ->whereDate('start_date', '<=', $day)
+            ->whereDate('end_date', '>=', $day)
+            ->exists();
     }
 }

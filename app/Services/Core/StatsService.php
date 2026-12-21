@@ -41,7 +41,7 @@ class StatsService
                 ->whereDate('start_date', '<=', today())->whereDate('end_date', '>=', today())->count(),
             'products_total' => Product::where('is_active', true)->count(),
             'low_stock' => Product::where('is_active', true)->whereColumn('quantity', '<=', 'min_stock')->count(),
-            'purchases_open' => Purchase::whereIn('status', ['draft', 'ordered'])->count(),
+            'purchases_open' => Purchase::whereIn('status', ['draft', 'pending_approval', 'ordered'])->count(),
             'purchases_month_total' => (int) Purchase::where('status', '!=', 'cancelled')
                 ->whereBetween('purchase_date', [now()->startOfMonth(), now()->endOfMonth()])->sum('total'),
         ];
