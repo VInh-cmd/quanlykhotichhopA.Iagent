@@ -91,11 +91,16 @@ class UserController extends Controller
             'email' => ['required', 'email', 'max:255', Rule::unique('users')->ignore($user)],
             'role_id' => ['required', 'exists:roles,id'],
             'department_id' => ['nullable', 'exists:departments,id'],
+            'manager_id' => ['nullable', 'exists:users,id', function ($attribute, $value, $fail) use ($user) {
+                if ($user && (int) $value === $user->id) {
+                    $fail('Quản lý trực tiếp không thể là chính nhân viên đó.');
+                }
+            }],
             'status' => ['required', 'in:active,locked'],
             'password' => [$user ? 'nullable' : 'required', 'confirmed', Password::min(8)],
         ], [], [
             'name' => 'họ tên', 'username' => 'tên đăng nhập', 'role_id' => 'vai trò',
-            'department_id' => 'phòng ban', 'password' => 'mật khẩu',
+            'department_id' => 'phòng ban', 'manager_id' => 'quản lý trực tiếp', 'password' => 'mật khẩu',
         ]);
     }
 
@@ -105,6 +110,7 @@ class UserController extends Controller
             'user' => $user,
             'roles' => Role::orderBy('name')->get(),
             'departments' => Department::orderBy('name')->get(),
+            'managers' => User::where('status', 'active')->orderBy('name')->get(['id', 'name']),
         ];
     }
 }

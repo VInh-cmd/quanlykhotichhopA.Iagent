@@ -2,7 +2,9 @@
     <div class="py-6 max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
         @include('warehouse.partials.alerts')
         <h1 class="text-2xl font-bold text-slate-900 mb-1">Tạo đơn nghỉ phép</h1>
-        <p class="text-sm text-slate-500 mb-6">Bạn còn có thể xin <b>{{ $available }}</b> ngày phép năm. Thứ 7, Chủ nhật không tính.</p>
+        <p class="text-sm text-slate-500 mb-2">Bạn còn có thể xin <b>{{ $available }}</b> ngày phép năm. Thứ 7, Chủ nhật không tính.</p>
+        <p class="text-sm text-slate-500 mb-6">Người duyệt: <b>{{ $approverName ?? 'Chưa có quản lý trực tiếp – chờ quản trị viên' }}</b>
+            (quản lý trực tiếp; nếu đang nghỉ phép, đơn tự chuyển lên quản lý cấp trên), sau đó Nhân sự duyệt.</p>
 
         <form method="POST" action="{{ route('hr.leaves.store') }}" enctype="multipart/form-data"
               class="bg-white shadow-sm rounded-lg border border-slate-200 p-6 space-y-4 text-sm">

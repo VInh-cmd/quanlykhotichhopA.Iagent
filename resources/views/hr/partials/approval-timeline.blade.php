@@ -6,7 +6,7 @@
         'rejected' => ['Từ chối', 'text-red-700 bg-red-50 border-red-200'],
         'cancelled' => ['Đã huỷ', 'text-slate-600 bg-slate-50 border-slate-200'],
     ];
-    $actionMap = ['submitted' => 'Gửi duyệt', 'approved' => 'Duyệt', 'rejected' => 'Từ chối', 'cancelled' => 'Huỷ', 'returned' => 'Trả lại'];
+    $actionMap = ['submitted' => 'Gửi duyệt', 'approved' => 'Duyệt', 'rejected' => 'Từ chối', 'cancelled' => 'Huỷ', 'returned' => 'Trả lại', 'reassigned' => 'Chuyển người duyệt'];
 @endphp
 <div class="bg-white shadow-sm rounded-lg border border-slate-200">
     <div class="px-4 py-3 border-b border-slate-100 flex items-center justify-between">
@@ -32,12 +32,15 @@
                     </li>
                 @endforeach
             </ol>
+            @if($approval->status === 'pending' && $approval->currentApprover)
+                <p class="mb-4 text-xs text-slate-600">Đang chờ: <b>{{ $approval->currentApprover->name }}</b></p>
+            @endif
 
             <ul class="space-y-2">
                 @foreach($approval->histories as $h)
                     <li class="flex gap-3">
                         <span class="text-xs text-slate-400 w-28 shrink-0">{{ $h->acted_at?->format('d/m/Y H:i') }}</span>
-                        <span><b>{{ $h->actor?->name }}</b> – {{ $actionMap[$h->action] ?? $h->action }}
+                        <span><b>{{ $h->actor?->name ?? 'Hệ thống' }}</b> – {{ $actionMap[$h->action] ?? $h->action }}
                             @if($h->comment)<span class="text-slate-500">: {{ $h->comment }}</span>@endif
                         </span>
                     </li>

@@ -15,6 +15,7 @@ class ApprovalRequest extends Model
         'reference_type',
         'reference_id',
         'current_step',
+        'current_approver_id',
         'status',
     ];
 
@@ -26,6 +27,12 @@ class ApprovalRequest extends Model
     public function requester()
     {
         return $this->belongsTo(User::class, 'requester_id');
+    }
+
+    /** Người đang được chỉ định duyệt ở bước quản lý trực tiếp (null nếu bước theo vai trò). */
+    public function currentApprover()
+    {
+        return $this->belongsTo(User::class, 'current_approver_id');
     }
 
     public function histories()

@@ -68,7 +68,9 @@ class ApprovalFlowTest extends TestCase
         $this->actingAs($this->user('hr'))->post(route('hr.approvals.approve', $approval), ['comment' => 'OK'])->assertSessionHas('success');
         $this->assertSame('approved', $approval->refresh()->status);
         $this->assertSame('approved', $leave->refresh()->status);
-        $this->assertEquals(3.0, (float) LeaveBalance::where('user_id', $staff->id)->value('used_days'));
+        // Quỹ phép được trừ ở đúng năm của đơn (test có thể chạy sang năm mới nên không lấy dòng đầu tiên)
+        $this->assertEquals(3.0, (float) LeaveBalance::where('user_id', $staff->id)
+            ->where('year', $leave->start_date->year)->value('used_days'));
         $this->assertSame(3, $approval->histories()->count()); // submitted + 2 approved
 
         $this->assertTrue(AuditLog::where('target_table', 'leave_requests')->where('event', 'updated')->exists());

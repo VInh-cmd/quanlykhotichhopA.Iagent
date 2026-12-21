@@ -42,7 +42,14 @@
                         <tr class="hover:bg-slate-50 align-top">
                             <td class="px-4 py-3 font-medium">{{ $typeLabels[$a->reference_type] ?? $a->reference_type }} #{{ $a->reference_id }}</td>
                             <td class="px-4 py-3">{{ $a->requester?->name }}<div class="text-xs text-slate-500">{{ $a->requester?->department?->name }}</div></td>
-                            <td class="px-4 py-3">{{ $step?->step_order }}. {{ $step?->role?->name }}</td>
+                            <td class="px-4 py-3">
+                                {{ $step?->step_order }}. {{ $step?->role?->name }}
+                                @if($step?->role?->slug === 'manager')
+                                    <div class="text-xs {{ $a->currentApprover ? 'text-slate-500' : 'text-red-600' }}">
+                                        {{ $a->currentApprover ? 'Người duyệt: '.$a->currentApprover->name : 'Chưa có quản lý khả dụng – chờ quản trị viên' }}
+                                    </div>
+                                @endif
+                            </td>
                             <td class="px-4 py-3">
                                 @if($ai && count($ai->warning_json ?? []))
                                     <span class="px-2 py-0.5 rounded-full text-xs bg-amber-50 border border-amber-200 text-amber-800" title="{{ implode("\n", $ai->warning_json) }}">⚠️ {{ count($ai->warning_json) }} cảnh báo</span>

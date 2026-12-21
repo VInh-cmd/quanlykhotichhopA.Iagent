@@ -74,9 +74,10 @@ class PurchaseOrderService
             throw new InvalidArgumentException('Chỉ đơn ở trạng thái Nháp mới có thể gửi phê duyệt.');
         }
 
+        // Đơn chỉ chuyển sang Ordered khi luồng duyệt được phê duyệt xong (xem ApprovalService::onFinalized).
         DB::transaction(function () use ($purchase, $userId) {
             $this->approvalService->submit('purchase', $purchase->id, $userId);
-            $purchase->update(['status' => PurchaseStatus::ORDERED]);
+            $purchase->update(['status' => PurchaseStatus::PENDING_APPROVAL]);
         });
     }
 
